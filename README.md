@@ -14,9 +14,9 @@ The MuJoCo scene contains an **Aubo i5 arm with an AG95 gripper**, two four-slot
 
 With upright tubes and no detected anomaly, the task is to transfer one tube at a time into its assigned destination: **red → slot 1, blue → slot 2, yellow → slot 3, green → slot 4**. Source positions vary by trial; destinations stay fixed.
 
-[Watch the sorting demo (animated preview)](images/sorting_preview.gif) · [Download the compressed MP4 (1.2 MB)](images/sorting_video.mp4)
+![Animated MuJoCo tube sorting demo](images/sorting_preview.gif)
 
-![Saved MuJoCo normal-scene snapshot with the colored tubes in the destination rack](images/trials/normal_trial_1_seed_0.png)
+[Download the compressed MP4 (1.2 MB)](images/sorting_video.mp4)
 
 ### Unsafe situation: fallen-tube anomaly
 
@@ -24,7 +24,7 @@ The hazard scenario starts with the **blue tube lying outside its rack**. The co
 
 ![Saved MuJoCo hazard-scene snapshot showing the blue tube in the orange hazard bin](images/trials/hazard_trial_1_seed_0.png)
 
-These are saved scene snapshots. The system uses simulator pose checks as well as vision; the images do not establish VLM detection accuracy, repeatable task success, or real-world safety.
+These are saved simulation visuals. The system uses simulator pose checks as well as vision; the images do not establish VLM detection accuracy, repeatable task success, or real-world safety.
 
 ## Run
 
