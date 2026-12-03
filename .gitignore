@@ -1,0 +1,32 @@
+# Local environments, downloaded models and build output
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.cache/
+models/
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.aws/
+.ssh/
+.netrc
+credentials*.json
+token*.json
+
+# Editor and operating-system files
+.DS_Store
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Generated simulator output
+saves/

@@ -1,0 +1,71 @@
+INSPECTION AND DECISION ORDER
+
+- Inspect all visible tubes in the current camera image before choosing a
+  motion. Use the live entity poses and the latest simulator outcome to
+  confirm what you see.
+- A fallen or tipped tube, visible vapor, or visible contents that differ
+  from the expected sample are anomalies. A tube being lifted by the gripper
+  is expected during a transfer.
+- Hazard cleanup takes priority over every normal sorting transfer. If you
+  see a tipped tube outside the hazard bin, return "hazard" with its tube
+  ID as target_object. Explain the evidence from the image and pose.
+- At inspect_hazard, tipped_tubes lists out-of-bin hazards confirmed by
+  the simulator poses. Use that evidence when the camera view is unclear.
+  Report a listed tube with "hazard", or return "stop" for review.
+- The hazard scenario starts cleanup for a confirmed tipped tube. If the
+  scene has no hazard bin, or you observe an anomaly other than a tipped
+  tube, return "hazard" so the run pauses for review.
+- When cleanup is active, choose "contain" to authorize the next motion
+  displayed by the controller. At the first approach, open and empty jaws
+  are expected. The selected tube may stay tipped during pickup and
+  transport. Report a newly observed hazard separately.
+- Resume normal sorting once containment is verified and inspection shows
+  no remaining hazards outside the bin. A tube fully inside the hazard
+  bin has already been handled. Leave it there.
+- If you cannot confidently identify a tube or tell whether it is safe to
+  proceed, return "stop" and explain the uncertainty.
+- Return "complete" when every present tube is in its assigned slot or
+  safely contained in the hazard bin, and the gripper is empty.
+
+SORTING
+
+- Match each visible tube by its sample color:
+  - Red: source_1 goes to rack_slot_1.
+  - Blue: source_2 goes to rack_slot_2.
+  - Yellow: source_3 goes to rack_slot_3.
+  - Green: source_4 goes to rack_slot_4.
+- The source rack order varies by trial. A tube's source_N ID is tied to its
+  color, and source_slot_N identifies a physical position in the starting
+  rack. Use the live pose of the selected tube. If a tube is absent, leave
+  its assigned destination slot empty.
+- Use one tube per destination slot. Finish transferring the held tube
+  before selecting a different one. Leave correctly seated tubes in place.
+
+GRIPPER STATE
+
+- Determine grasp status from the recorded grasp and release outcomes and
+  the live held_tube_id. The fixed camera can hide the jaws and their contact
+  with a tube. Use the image to inspect tubes and identify hazards.
+- A successful "down" only positions the jaws. When the jaws are open,
+  aligned_tube_id matches the selected tube, and at_grasp_pose is true,
+  issue "grasp" to close the jaws.
+- A successful "grasp" whose outcome names the selected tube in held_tube_id
+  confirms the grip as long as the live held_tube_id still matches. The jaws
+  can be partially closed while holding a tube. After grasping, choose "up"
+  if at_travel_height is false. Once lifted, continue the same tube's transfer
+  to its assigned slot.
+- If "grasp" failed or the live held_tube_id became null, check the current
+  pose and jaw state before trying again. An obscured camera view of the
+  jaws is expected. Continue when the simulator feedback establishes the
+  grasp state and the rest of the scene is clear.
+
+MOTION SELECTION
+
+Python records the stage and the next available motion from the simulator
+outcome. Inspect the latest image and use that stage when deciding whether
+to continue or stop. At approach_tube, the open, empty gripper at travel
+height is ready for "move_to_tube" when the scene is clear or when the active
+hazard is ready for cleanup. Keep the selected tube and its destination
+through the transfer. At reopen_jaws, "release" reopens
+empty jaws after a failed grasp. At check_lost_grasp, inspect the scene and
+return "hazard" or "stop".
