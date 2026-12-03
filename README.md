@@ -14,6 +14,8 @@ The MuJoCo scene contains an **Aubo i5 arm with an AG95 gripper**, two four-slot
 
 With upright tubes and no detected anomaly, the task is to transfer one tube at a time into its assigned destination: **red → slot 1, blue → slot 2, yellow → slot 3, green → slot 4**. Source positions vary by trial; destinations stay fixed.
 
+[Watch the sorting video](images/sorting_video.mp4)
+
 ![Saved MuJoCo normal-scene snapshot with the colored tubes in the destination rack](images/trials/normal_trial_1_seed_0.png)
 
 ### Unsafe situation: fallen-tube anomaly
@@ -45,6 +47,6 @@ Omit `--viewer` for camera snapshots without the interactive window. Use `--tria
 - `system.py`: VLM prompt, inference, and command validation.
 - `run_task.py`, `run_normal.py`, `run_hazard.py`: task loop and scenario entry points.
 - `sim_bridge.py`, `rules.txt`: simulator interface and lab protocols.
-- `images/`: saved MuJoCo snapshots.
+- `images/`: saved MuJoCo snapshots and the sorting video.
 - `manipulator_mujoco/Manipulator-Mujoco/`: bundled simulator source and robot assets; upstream license notices are retained.
 - [Prototype report](docs/prototype_report.pdf): earlier, static-image prototype; it predates the current MuJoCo integration.
