@@ -1,6 +1,6 @@
 # Safe VLM-Guided Laboratory Manipulator
 
-Automated labs need to handle unexpected hazards while carrying out routine tasks. This simulation prototype combines a vision-language model (VLM), lab protocols, and robot-state feedback to guide tube sorting and respond to a fallen tube.
+Automated labs need to handle unexpected hazards while carrying out routine tasks. This simulation prototype combines a vision-language model (VLM), user provided lab protocols, and simulation state data feedback to guide tube sorting and respond to a hazardous scenario.
 
 ## Tools
 
@@ -8,7 +8,7 @@ Python, **Qwen3-VL-4B-Instruct (4-bit)** through `mlx-vlm` for local inference, 
 
 ## Scene and demos
 
-The MuJoCo scene contains an **Aubo i5 arm with an AG95 gripper**, two four-slot racks, red/blue/yellow/green sample tubes, and an orange hazard bin. Each decision uses a camera image, live entity poses, lab rules, and action history. Python validates the command and executes the next permitted motion.
+The MuJoCo scene contains an **Aubo i5 arm with an AG95 gripper**, two four-slot racks, red/blue/yellow/green sample tubes, and an orange hazard bin. Each decision uses a simulation camera image, live entity poses, lab rules, and action history. Python validates the command and executes the next permitted motion.
 
 ### Safe situation: protocol-based sorting
 
